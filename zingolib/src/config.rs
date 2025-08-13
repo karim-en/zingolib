@@ -608,6 +608,7 @@ impl RegtestNetwork {
         canopy_activation_height: u64,
         orchard_activation_height: u64,
         nu6_activation_height: u64,
+        nu6_1_activation_height: u64,
     ) -> Self {
         Self {
             activation_heights: ActivationHeights::new(
@@ -618,6 +619,7 @@ impl RegtestNetwork {
                 canopy_activation_height,
                 orchard_activation_height,
                 nu6_activation_height,
+                nu6_1_activation_height,
             ),
         }
     }
@@ -625,7 +627,7 @@ impl RegtestNetwork {
     /// TODO: Add Doc Comment Here!
     pub fn all_upgrades_active() -> Self {
         Self {
-            activation_heights: ActivationHeights::new(1, 1, 1, 1, 1, 1, 1),
+            activation_heights: ActivationHeights::new(1, 1, 1, 1, 1, 1, 1, 1),
         }
     }
 
@@ -638,6 +640,7 @@ impl RegtestNetwork {
                 1,
                 1,
                 1,
+                custom_activation_height,
                 custom_activation_height,
                 custom_activation_height,
             ),
@@ -675,6 +678,10 @@ impl RegtestNetwork {
                 self.activation_heights
                     .get_activation_height(NetworkUpgrade::Nu6),
             ),
+            NetworkUpgrade::Nu6_1 => Some(
+                self.activation_heights
+                    .get_activation_height(NetworkUpgrade::Nu6_1),
+            ),
         }
     }
 }
@@ -689,6 +696,7 @@ pub struct ActivationHeights {
     canopy: BlockHeight,
     orchard: BlockHeight,
     nu6: BlockHeight,
+    nu6_1: BlockHeight,
 }
 
 impl ActivationHeights {
@@ -701,6 +709,7 @@ impl ActivationHeights {
         canopy: u64,
         orchard: u64,
         nu6: u64,
+        nu6_1: u64,
     ) -> Self {
         Self {
             overwinter: BlockHeight::from_u32(overwinter as u32),
@@ -710,6 +719,7 @@ impl ActivationHeights {
             canopy: BlockHeight::from_u32(canopy as u32),
             orchard: BlockHeight::from_u32(orchard as u32),
             nu6: BlockHeight::from_u32(nu6 as u32),
+            nu6_1: BlockHeight::from_u32(nu6_1 as u32),
         }
     }
 
@@ -723,6 +733,7 @@ impl ActivationHeights {
             NetworkUpgrade::Canopy => self.canopy,
             NetworkUpgrade::Nu5 => self.orchard,
             NetworkUpgrade::Nu6 => self.nu6,
+            NetworkUpgrade::Nu6_1 => self.nu6_1,
         }
     }
 }
